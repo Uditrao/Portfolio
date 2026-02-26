@@ -1,0 +1,41 @@
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(91, 127, 255, 0.75);
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    opacity: 0;
+    transition:
+        width 0.2s var(--ease-expo),
+        height 0.2s var(--ease-expo),
+        background 0.2s var(--ease-expo),
+        opacity 0.3s ease;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+.cursor.expanded {
+    width: 40px;
+    height: 40px;
+    background: rgba(91, 127, 255, 0.15);
+}
+
+/*
+  Light mode fix: mix-blend-mode: screen lightens pixels, which is invisible
+  on an already-light background. Switch to normal blend with a deep indigo dot.
+  :global() is required here because [data-theme] lives on <html>, outside
+  the CSS Module's component scope.
+*/
+:global([data-theme="light"]) .cursor {
+    background: rgba(59, 92, 228, 0.8);
+    mix-blend-mode: normal;
+}
+
+:global([data-theme="light"]) .cursor.expanded {
+    background: rgba(59, 92, 228, 0.15);
+    mix-blend-mode: normal;
+}

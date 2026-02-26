@@ -1,0 +1,386 @@
+/* ============================================
+   PORTFOLIO — GLOBAL STYLES & DESIGN TOKENS
+   ============================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+
+/* --- CSS Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+/* ============================================
+   DESIGN TOKENS — DARK (default)
+   ============================================ */
+:root,
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-base: #0C0E14;
+  --bg-surface: #13151E;
+  --bg-elevated: #1A1D28;
+
+  /* Borders */
+  --border-subtle: #222535;
+  --border-default: #2E3347;
+
+  /* Text */
+  --text-primary: #F0F2FF;
+  --text-secondary: #7C82A0;
+  --text-muted: #3D4260;
+
+  /* Accents */
+  --accent-primary: #5B7FFF;
+  --accent-glow: #3D5ECC;
+  --accent-warm: #FF6B4A;
+  --accent-success: #3FFFB2;
+
+  /* Shadows — dark mode: deep blacks */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Glow */
+  --glow-accent: 0 0 20px rgba(91, 127, 255, 0.25);
+
+  /* Noise */
+  --noise-opacity: 0.035;
+
+  /* Navbar glass backgrounds */
+  --nav-bg-scrolled: rgba(12, 14, 20, 0.85);
+  --nav-bg-mobile: rgba(12, 14, 20, 0.98);
+
+  /* Card hover overlay */
+  --overlay-card-hover: rgba(91, 127, 255, 0.12);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #0C0E14 0%, #131829 50%, #0C0E14 100%);
+  --gradient-accent: linear-gradient(90deg, #5B7FFF, #FF6B4A);
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-hero: clamp(3rem, 8vw, 6.5rem);
+
+  /* Fonts */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-content: 10;
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-cursor: 9999;
+
+  /* Animation */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.3s;
+  --duration-base: 0.6s;
+  --duration-slow: 0.9s;
+
+  /* Theme transition */
+  --theme-transition: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   DESIGN TOKENS — LIGHT
+   ============================================ */
+[data-theme="light"] {
+  /* Backgrounds — warm parchment */
+  --bg-base: #F7F5F0;
+  --bg-surface: #EFEDE8;
+  --bg-elevated: #E8E5DE;
+
+  /* Borders */
+  --border-subtle: #D8D4CB;
+  --border-default: #C4BFB4;
+
+  /* Text — same cool-cast blue as dark mode white, but inverted */
+  --text-primary: #111318;
+  --text-secondary: #5A5650;
+  --text-muted: #9A9590;
+
+  /* Accents — darkened for 4.5:1 contrast on warm bg */
+  --accent-primary: #3B5CE4;
+  --accent-glow: #2A47C8;
+  --accent-warm: #E8512A;
+  --accent-success: #00C98A;
+
+  /* Shadows — critical in light mode (replace dark-bg depth) */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.08);
+
+  /* Glows look wrong on light — remove entirely */
+  --glow-accent: none;
+
+  /* Less noise needed on light bg */
+  --noise-opacity: 0.025;
+
+  /* Navbar glass — warm frosted */
+  --nav-bg-scrolled: rgba(247, 245, 240, 0.90);
+  --nav-bg-mobile: rgba(239, 237, 232, 0.98);
+
+  /* Card hover overlay — warm elevated instead of blue tint */
+  --overlay-card-hover: rgba(196, 191, 180, 0.25);
+
+  /* Gradients */
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, #EFEDE8 0%, #F7F5F0 100%);
+  --gradient-accent: linear-gradient(90deg, #3B5CE4, #E8512A);
+}
+
+/* ============================================
+   THEME TRANSITIONS
+   Only background-color + border-color fade. Text SNAPS.
+   ============================================ */
+body,
+nav,
+header,
+footer,
+section,
+main,
+aside,
+article {
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+/* No-transition guard — applied by head script on page load */
+.no-transition *,
+.no-transition *::before,
+.no-transition *::after {
+  transition: none !important;
+}
+
+/* --- Base Styles --- */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Show default cursor on touch/mobile */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: none;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+@media (hover: none) {
+  button {
+    cursor: pointer;
+  }
+}
+
+/* --- Skip to main link (a11y) --- */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-cursor) + 1);
+  padding: var(--space-3) var(--space-6);
+  background: var(--accent-primary);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transform: translateY(-100%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* --- Focus styles --- */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+}
+
+/* --- Selection --- */
+::selection {
+  background: rgba(91, 127, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* --- Noise texture overlay --- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-content);
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* --- Section base --- */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Container --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-5);
+  }
+}
+
+/* --- Marquee animation --- */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Spin animation (for ◈ decorative element) --- */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Bounce animation for scroll indicator --- */
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* --- Pulse animation for status dot --- */
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+/* --- Reduced motion: disable all transitions & animations --- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Forced colors (Windows High Contrast) --- */
+@media (forced-colors: active) {
+
+  .card,
+  [class*="card"] {
+    border: 1px solid ButtonText;
+  }
+
+  [class*="toggle"],
+  [data-theme-toggle] {
+    border: 1px solid ButtonText;
+  }
+}

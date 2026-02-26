@@ -1,0 +1,185 @@
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    background: var(--gradient-hero);
+    position: relative;
+    padding: var(--space-32) 0 var(--space-20);
+    overflow: hidden;
+}
+
+/* Light mode: swap to warm radial gradient — var(--gradient-hero) override handles this via token,
+   but we also apply it directly to ensure the transition picks it up. */
+:global([data-theme="light"]) .hero {
+    background: var(--gradient-hero);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+/* Rotating decorative mark */
+.decorMark {
+    position: absolute;
+    bottom: var(--space-16);
+    right: var(--space-16);
+    font-size: 120px;
+    color: var(--text-muted);
+    opacity: 0.35;
+    animation: slow-spin 20s linear infinite;
+    user-select: none;
+    line-height: 1;
+    z-index: 1;
+}
+
+/* Section number */
+.sectionNum {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    display: block;
+}
+
+/* Headline */
+.headline {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 14ch;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+}
+
+.headlineLine {
+    display: block;
+}
+
+.word {
+    display: inline-block;
+}
+
+.accentWord {
+    color: var(--accent-warm);
+    font-style: italic;
+}
+
+/* Sub descriptor */
+.sub {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 60ch;
+}
+
+/* CTA buttons */
+.ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.ctaPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 14px 28px;
+    background: var(--accent-primary);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s var(--ease-spring);
+}
+
+.ctaPrimary:hover {
+    background: var(--accent-glow);
+    box-shadow: 0 0 32px rgba(91, 127, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.ctaGhost {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 14px 28px;
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    font-weight: 400;
+    border-radius: 8px;
+    text-decoration: none;
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.ctaGhost:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+    background: var(--bg-elevated);
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: var(--space-8);
+}
+
+.scrollArrow {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: var(--space-24) 0 var(--space-16);
+        min-height: 100svh;
+    }
+
+    .content {
+        gap: var(--space-6);
+    }
+
+    .decorMark {
+        font-size: 80px;
+        bottom: var(--space-8);
+        right: var(--space-5);
+        opacity: 0.2;
+    }
+
+    .sub {
+        font-size: var(--text-base);
+    }
+
+    .ctas {
+        gap: var(--space-3);
+    }
+
+    .ctaPrimary,
+    .ctaGhost {
+        padding: 12px 22px;
+        font-size: var(--text-sm);
+    }
+}
